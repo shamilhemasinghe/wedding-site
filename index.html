@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chathumi & Shamil | 11 July 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#ffffff;
+  color:#222;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Envelope Intro */
+#envelope-screen {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#ffffff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+}
+
+.envelope {
+  width:250px;
+  height:160px;
+  border:2px solid #000;
+  position:relative;
+  cursor:pointer;
+}
+
+.envelope:before {
+  content:'';
+  position:absolute;
+  top:-80px;
+  left:0;
+  width:0;
+  height:0;
+  border-left:125px solid transparent;
+  border-right:125px solid transparent;
+  border-bottom:80px solid #000;
+  transition:1s;
+}
+
+.envelope.open:before {
+  transform:rotateX(180deg);
+  transform-origin:top;
+}
+
+.open-text {
+  margin-top:20px;
+  letter-spacing:2px;
+}
+
+/* Hide main until open */
+#mainContent { display:none; }
+
+/* Signature */
+.signature {
+  font-family:'Great Vibes', cursive;
+  font-size:4rem;
+  opacity:0;
+  animation:fadeIn 3s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity:1; }
+}
+
+.section {
+  padding:70px 20px;
+  max-width:900px;
+  margin:auto;
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s;
+}
+
+.section.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+button {
+  padding:12px;
+  border:1px solid #000;
+  background:#000;
+  color:white;
+  cursor:pointer;
+}
+
+.music-btn {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#000;
+  color:white;
+  padding:10px 15px;
+  border-radius:20px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Envelope Intro -->
+<div id="envelope-screen">
+  <div class="envelope" onclick="openEnvelope()" id="env"></div>
+  <div class="open-text">Tap to Open</div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+<div class="music-btn" onclick="toggleMusic()">♪ Music</div>
+
+<div id="mainContent">
+
+<div class="section signature">
+  Chathumi & Shamil
+</div>
+
+<div class="section">
+  11th July 2026 | 4:30 PM
+  <div id="countdown" style="margin-top:20px;"></div>
+</div>
+
+<div class="section">
+  <h2>Ceremony</h2>
+  St. Andrew's Scots Kirk Church<br>
+  Colombo 3
+  <iframe width="100%" height="300"
+  src="https://www.google.com/maps?q=St.+Andrew's+Scots+Kirk+Church+Colombo&output=embed"></iframe>
+</div>
+
+<div class="section">
+  <h2>Reception</h2>
+  Kings Court, Cinnamon Lakeside<br>
+  Colombo
+  <iframe width="100%" height="300"
+  src="https://www.google.com/maps?q=Cinnamon+Lakeside+Colombo&output=embed"></iframe>
+</div>
+
+<div class="section">
+  <h2>RSVP</h2>
+
+  <!-- Google Form Embed -->
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfVzYqZ40FGxE97sb8gvZu4hDIyR_16mQ9mwu5DBMIduO_4sw/viewform?embedded=true"
+  width="100%" height="600" frameborder="0"></iframe>
+
+</div>
+
+</div>
+
+<script>
+
+/* Envelope open */
+function openEnvelope(){
+  document.getElementById("env").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("envelope-screen").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+    revealSections();
+  },1000);
+}
+
+/* Reveal sections */
+function revealSections(){
+  const sections = document.querySelectorAll('.section');
+  sections.forEach((sec,i)=>{
+    setTimeout(()=>{ sec.classList.add('show'); }, i*300);
+  });
+}
+
+/* Countdown */
+const countdown = document.getElementById("countdown");
+const weddingDate = new Date("July 11, 2026 16:30:00").getTime();
+setInterval(()=>{
+  const now = new Date().getTime();
+  const d = weddingDate - now;
+  const days = Math.floor(d/(1000*60*60*24));
+  const hours = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  countdown.innerHTML = days+" DAYS | "+hours+" HOURS";
+},1000);
+
+/* Music */
+function toggleMusic(){
+  const music = document.getElementById("bgMusic");
+  music.paused ? music.play() : music.pause();
+}
+
+</script>
+
+</body>
+</html>
